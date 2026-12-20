@@ -1,0 +1,13 @@
+<table class="rows sessions">
+  <thead><tr><th scope="col">회차</th><th scope="col">날짜</th><th scope="col">주제</th><th scope="col">발제</th></tr></thead>
+  <tbody>
+    {{- range . }}
+    <tr data-href="{{ .RelPermalink }}">
+      <td class="num">{{ .Params.session }}회</td>
+      <td class="num"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006. 1. 2." }}</time></td>
+      <td><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+      <td class="mute">{{ .Params.presenter }}</td>
+    </tr>
+    {{- end }}
+  </tbody>
+</table>

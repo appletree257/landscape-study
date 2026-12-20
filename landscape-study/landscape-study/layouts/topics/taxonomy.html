@@ -1,0 +1,3 @@
+{{ define "main" }}
+{{ partial "journal-view.html" (dict "page" . "title" "저널" "desc" "" "pages" (where site.RegularPages "Section" "journal")) }}
+{{ end }}

@@ -1,0 +1,78 @@
+{{ define "main" }}
+{{- $imgs := slice }}
+{{- with .Params.cover }}{{ $imgs = $imgs | append . }}{{ end }}
+{{- range .Params.gallery }}{{ $imgs = $imgs | append . }}{{ end }}
+<article class="wrap page project">
+  <header class="article-head">
+    <p class="meta">
+      {{- with .GetTerms "category" }}{{ range . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+      {{- with .Params.year }}<span class="num">{{ . }}</span>{{ end }}
+    </p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.subtitle }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+
+  {{- with $imgs }}
+  <div class="slider" data-slider>
+    <div class="slides" tabindex="0" aria-label="프로젝트 이미지, 좌우 방향키로 넘기기">
+      {{- range . }}
+      <figure class="slide"><a class="zoom" href="{{ . | relURL }}" data-caption="{{ $.Title }}"><img src="{{ . | relURL }}" alt="{{ $.Title }}" loading="lazy"></a></figure>
+      {{- end }}
+    </div>
+    {{- if gt (len .) 1 }}
+    <div class="sl-bar">
+      <button class="sl-prev" type="button" aria-label="이전 이미지">←</button>
+      <p class="num"><span class="sl-cur">1</span> / {{ len . }}</p>
+      <button class="sl-next" type="button" aria-label="다음 이미지">→</button>
+    </div>
+    {{- end }}
+  </div>
+  {{- end }}
+
+  <div class="project-body">
+    <dl class="specs">
+      {{- range slice (slice "location" "장소") (slice "period" "기간") (slice "participants" "참여") (slice "tools" "도구") (slice "ai_note" "AI 사용") (slice "benefit" "누구에게 도움이 되나") }}
+      {{- $label := index . 1 }}
+      {{- with index $.Params (index . 0) }}<div><dt>{{ $label }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{- end }}
+    </dl>
+    {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  </div>
+
+  {{- with .Params.blocks }}
+  <section class="story" aria-label="이미지와 글">
+    {{- range . }}
+    {{- if eq .type "image" }}
+    <figure class="st-image{{ if eq .size "wide" }} is-wide{{ end }}">
+      <a class="zoom" href="{{ .image | relURL }}" data-caption="{{ .caption }}"><img src="{{ .image | relURL }}" alt="{{ .caption }}" loading="lazy"></a>
+      {{- with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+    {{- else if eq .type "images" }}
+    {{- $cap := .caption }}
+    <figure class="st-images cols-{{ len .images }}">
+      <div class="st-row">
+        {{- range .images }}<a class="zoom" href="{{ . | relURL }}" data-caption="{{ $cap }}"><img src="{{ . | relURL }}" alt="{{ $cap }}" loading="lazy"></a>{{ end }}
+      </div>
+      {{- with $cap }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+    {{- else if eq .type "text" }}
+    <div class="st-text prose">
+      {{- with .heading }}<h2>{{ . }}</h2>{{ end }}
+      {{ .text | markdownify }}
+    </div>
+    {{- else if eq .type "quote" }}
+    <blockquote class="st-quote">
+      <p>{{ .text }}</p>
+      {{- with .author }}<cite>{{ . }}</cite>{{ end }}
+    </blockquote>
+    {{- end }}
+    {{- end }}
+  </section>
+  {{- end }}
+
+  <nav class="pager" aria-label="다른 프로젝트">
+    {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{- with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+  </nav>
+</article>
+{{ end }}

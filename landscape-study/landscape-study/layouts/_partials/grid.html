@@ -1,0 +1,15 @@
+{{- /* context: slice of project pages */ -}}
+{{- $delays := slice 0 50 90 120 145 165 180 195 205 215 225 235 -}}
+<ul class="grid">
+  {{- range $i, $p := . }}
+  {{- $d := 240 }}{{ if lt $i (len $delays) }}{{ $d = index $delays $i }}{{ end }}
+  <li style="--d:{{ $d }}ms">
+    <a class="tile" href="{{ $p.RelPermalink }}">
+      <span class="tile-img">{{ with $p.Params.cover }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}</span>
+      <span class="tile-cap"><strong>{{ $p.Title }}</strong><span class="num">{{ $p.Params.year }}</span></span>
+    </a>
+  </li>
+  {{- else }}
+  <li class="empty">아직 올린 프로젝트가 없어요.</li>
+  {{- end }}
+</ul>

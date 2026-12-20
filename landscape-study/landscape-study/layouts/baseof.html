@@ -1,0 +1,30 @@
+{{- $s := site.Data.settings -}}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ $s.site_name }} | {{ $s.site_name_en }}{{ else }}{{ .Title }} | {{ $s.site_name }}{{ end }}</title>
+  <meta name="description" content="{{ with .Params.summary }}{{ . }}{{ else }}{{ $s.headline }}{{ end }}">
+  <script>try{var v=localStorage.getItem('view');if(v)document.documentElement.dataset.view=v}catch(e){}</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+</head>
+<body>
+  <a class="skip" href="#content">본문으로 건너뛰기</a>
+  <div class="app">
+    {{ partial "sidebar.html" . }}
+    <div class="main">
+      {{ partial "topbar.html" . }}
+      <main id="content">
+        {{ block "main" . }}{{ end }}
+      </main>
+      <footer class="foot">
+        <p>© {{ now.Year }} {{ $s.site_name }}</p>
+      </footer>
+    </div>
+  </div>
+  <div class="scrim" hidden></div>
+  <script src="{{ "js/main.js" | relURL }}"></script>
+</body>
+</html>
