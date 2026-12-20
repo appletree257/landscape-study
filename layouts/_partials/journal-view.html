@@ -1,0 +1,16 @@
+{{- /* context: dict "page" "title" "desc" "pages" */ -}}
+{{- $pag := .page.Paginate .pages 20 -}}
+<section class="wrap page">
+  <div class="page-head">
+    <h1>{{ .title }}</h1>
+    {{- with .desc }}<p class="lead">{{ . }}</p>{{ end }}
+  </div>
+  {{ partial "journal-table.html" $pag.Pages }}
+  {{- if gt $pag.TotalPages 1 }}
+  <nav class="pager" aria-label="페이지">
+    {{- with $pag.Prev }}<a href="{{ .URL }}">← 최신 글</a>{{ else }}<span></span>{{ end }}
+    <span class="num">{{ $pag.PageNumber }} / {{ $pag.TotalPages }}</span>
+    {{- with $pag.Next }}<a href="{{ .URL }}">이전 글 →</a>{{ else }}<span></span>{{ end }}
+  </nav>
+  {{- end }}
+</section>

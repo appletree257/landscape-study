@@ -1,0 +1,62 @@
+{{ define "main" }}
+{{- $s := site.Data.settings -}}
+<section class="hero wrap">
+  <div class="hero-mark">{{ partial "mark.html" . }}</div>
+  <h1 class="hero-title">{{ $s.headline }}</h1>
+  <div class="hero-text prose">{{ $s.intro | markdownify }}</div>
+  {{- with $s.note }}<p class="note">{{ . }}</p>{{ end }}
+  {{- with $s.buttons }}
+  <div class="pills hero-pills">
+    {{- range . }}<a class="pill{{ if .primary }} is-solid{{ end }}" href="{{ .url }}">{{ .label }}</a>{{ end }}
+  </div>
+  {{- end }}
+</section>
+
+{{- with $s.sections }}
+<section class="cols wrap">
+  {{- range . }}
+  <div class="col">
+    <h2 class="h-rule">{{ .title }}</h2>
+    <div class="prose small">{{ .text | markdownify }}</div>
+  </div>
+  {{- end }}
+</section>
+{{- end }}
+
+{{- with $s.axes }}
+<section class="wrap block">
+  <div class="block-head">
+    <h2>활동 다섯 갈래</h2>
+    <a class="more" href="{{ "manifesto/" | relURL }}">선언 전문 보기</a>
+  </div>
+  <table class="rows axes">
+    <tbody>
+      {{- range . }}
+      <tr><td class="code">{{ .code }}</td><td class="axis">{{ .name }}</td><td>{{ .text }}</td></tr>
+      {{- end }}
+    </tbody>
+  </table>
+</section>
+{{- end }}
+
+{{- $sessions := where (where site.RegularPages "Section" "journal") "Params.session" "!=" nil }}
+{{- with $sessions }}
+<section class="wrap block">
+  <div class="block-head">
+    <h2>스터디 회차</h2>
+    <a class="more" href="{{ "journal/" | relURL }}">저널 전체 보기</a>
+  </div>
+  {{ partial "session-table.html" (first 8 (.ByParam "session").Reverse) }}
+</section>
+{{- end }}
+
+{{- with where site.RegularPages "Section" "projects" }}
+<section class="wrap block">
+  <div class="block-head">
+    <h2>최근 프로젝트</h2>
+    <a class="more" href="{{ "projects/" | relURL }}">프로젝트 전체 보기</a>
+  </div>
+  {{ partial "grid.html" (first 12 (.ByParam "year").Reverse) }}
+</section>
+{{- end }}
+{{ end }}

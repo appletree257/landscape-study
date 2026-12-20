@@ -1,0 +1,14 @@
+{{- $s := site.Data.settings -}}
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="side" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+  <p class="crumb">
+    <a href="{{ "/" | relURL }}">{{ $s.site_name }}</a>
+    {{- if not .IsHome }}
+    {{- if eq .Kind "page" }}{{ with .Parent }}{{ if not .IsHome }}<span>/</span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+    {{- else if eq .Kind "term" }}<span>/</span><a href="{{ if eq .Data.Plural "category" }}{{ "projects/" | relURL }}{{ else }}{{ "journal/" | relURL }}{{ end }}">{{ if eq .Data.Plural "category" }}프로젝트{{ else }}저널{{ end }}</a>{{ end }}
+    {{- end }}
+  </p>
+  <p class="top-right">{{ $s.site_name_en }}</p>
+</header>

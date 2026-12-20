@@ -1,0 +1,5 @@
+{{ define "main" }}
+{{- $me := .Title -}}
+{{- $desc := "" }}{{ range site.Data.taxonomy.journal }}{{ if eq .name $me }}{{ $desc = .description }}{{ end }}{{ end -}}
+{{ partial "journal-view.html" (dict "page" . "title" .Title "desc" $desc "pages" .Pages) }}
+{{ end }}

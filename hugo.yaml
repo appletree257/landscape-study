@@ -1,0 +1,32 @@
+baseURL: "https://landscape-study.appletree257.workers.dev/"
+languageCode: ko-KR
+defaultContentLanguage: ko
+title: "경관 스터디"
+enableRobotsTXT: true
+capitalizeListTitles: false
+
+taxonomies:
+  category: category
+  topic: topics
+
+permalinks:
+  page:
+    projects: /projects/:contentbasename/
+    journal: /journal/:contentbasename/
+  term:
+    category: /projects/category/:slug/
+    topics: /journal/topic/:slug/
+  taxonomy:
+    category: /projects/category/
+    topics: /journal/topic/
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+outputs:
+  home: [HTML]
+  section: [HTML]
+  taxonomy: [HTML]
+  term: [HTML]

@@ -1,0 +1,20 @@
+{{ define "main" }}
+<article class="wrap page article">
+  <header class="article-head">
+    <p class="meta">
+      <time class="num" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006. 1. 2." }}</time>
+      {{- with .GetTerms "topics" }}{{ range . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+      {{- with .Params.session }}<span class="num">{{ . }}회차</span>{{ end }}
+      {{- with .Params.presenter }}<span>발제 {{ . }}</span>{{ end }}
+    </p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.summary }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  {{- with .Params.cover }}<figure class="article-cover"><a class="zoom" href="{{ . | relURL }}"><img src="{{ . | relURL }}" alt=""></a></figure>{{ end }}
+  <div class="prose">{{ .Content }}</div>
+  <nav class="pager" aria-label="다른 글">
+    {{- with .NextInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+  </nav>
+</article>
+{{ end }}

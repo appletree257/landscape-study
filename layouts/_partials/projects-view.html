@@ -1,0 +1,17 @@
+{{- /* context: dict "title" "desc" "pages" */ -}}
+{{- $pages := (.pages.ByParam "year").Reverse -}}
+<section class="wrap page">
+  <div class="page-head">
+    <h1>{{ .title }}</h1>
+    {{- with .desc }}<p class="lead">{{ . }}</p>{{ end }}
+  </div>
+  <div class="toolbar">
+    <p class="count num">{{ len $pages }}개</p>
+    <div class="seg" role="group" aria-label="보기 방식">
+      <button type="button" data-set-view="grid">그리드</button>
+      <button type="button" data-set-view="list">목록</button>
+    </div>
+  </div>
+  <div class="view-grid">{{ partial "grid.html" $pages }}</div>
+  <div class="view-list">{{ partial "project-list.html" $pages }}</div>
+</section>
