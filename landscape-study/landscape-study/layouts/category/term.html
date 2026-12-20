@@ -1,5 +1,0 @@
-{{ define "main" }}
-{{- $me := .Title -}}
-{{- $desc := "" }}{{ range site.Data.taxonomy.projects }}{{ if eq .name $me }}{{ $desc = .description }}{{ end }}{{ end -}}
-{{ partial "projects-view.html" (dict "title" .Title "desc" $desc "pages" .Pages) }}
-{{ end }}
