@@ -101,6 +101,7 @@ main { flex: 1; }
 /* ---------- home ---------- */
 .hero { padding-top: clamp(40px, 7vw, 88px); padding-bottom: 8px; max-width: 960px; }
 .hero-mark .mark { width: 72px; height: 72px; color: var(--ink); }
+.hero-mark .mark-img { width: auto; max-width: min(320px, 100%); object-fit: contain; object-position: left center; }
 .hero-title { margin-top: clamp(32px, 5vw, 64px); font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; }
 .hero-text { margin-top: 20px; }
 .hero-pills { margin-top: 28px; }

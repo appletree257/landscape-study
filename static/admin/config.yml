@@ -161,6 +161,8 @@ collections:
         fields:
           - { name: site_name, label: "스터디 이름", widget: string }
           - { name: site_name_en, label: "영문 이름 (상단 오른쪽)", widget: string, required: false }
+          - { name: logo, label: "로고 이미지 (PNG·SVG, 배경이 투명한 그림 추천 · 비워 두면 기본 물결 로고)", widget: image, required: false }
+          - { name: logo_height, label: "로고 높이 (px, 기본 72)", widget: number, value_type: int, min: 24, max: 240, required: false }
           - { name: headline, label: "소개 페이지 큰 제목", widget: string }
           - { name: intro, label: "소개 문단", widget: markdown }
           - { name: note, label: "소개 문단 아래 작은 메모 (예: 가칭 · 초안 v1)", widget: string, required: false }

@@ -1,1 +1,7 @@
+{{- /* 로고: 관리자 화면 "사이트 설정 → 기본 정보 → 로고 이미지"에 올린 그림이 있으면 그것을, 없으면 기본 물결 로고를 보여줍니다. */ -}}
+{{- $s := site.Data.settings -}}
+{{- with $s.logo -}}
+<img class="mark mark-img" src="{{ . | relURL }}" alt="{{ $s.site_name }} 로고"{{ with $s.logo_height }} style="height:{{ . }}px"{{ end }}>
+{{- else -}}
 <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 50c10-14 22-14 28-8s18 6 28-8" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M4 32c10-14 22-14 28-8s18 6 28-8" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="12" r="5" fill="currentColor"/></svg>
+{{- end -}}
